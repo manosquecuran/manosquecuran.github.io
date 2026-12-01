@@ -25,7 +25,7 @@ if (formulario) {
       return;
     }
 
-    const texto = `Hola, soy ${nombre}. Mensaje: ${mensaje}`;
+    const texto = `Hola, soy ${nombre}. ${mensaje}`;
     
     window.open(`https://wa.me/529511819874?text=${encodeURIComponent(texto)}`, '_blank');
 
