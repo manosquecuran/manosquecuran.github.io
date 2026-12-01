@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Manos que Curan</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Logo Manos que Curan"></a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <nav class="menu" id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="conocenos.html">Conócenos</a>
+        <a href="productos.html">Productos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="comunidad.html">Nuestra Comunidad</a>
+        <a href="contacto.html" class="activo">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h1 class="titulo-pagina">Contacto y Ubicación</h1>
+
+      <div class="contacto-grid">
+        <!-- Datos -->
+        <div>
+          <h3>Información</h3>
+          <p><strong>Dirección:</strong> Miguel Méndez 18, Capulálpam de Méndez, Oaxaca</p>
+          <p><strong>Horario:</strong> Lunes a sábado, 9:00 – 18:00 h</p>
+          <p><strong>Teléfono I:</strong> +52 951 429 1189</p>
+          <p><strong>Teléfono II:</strong> +52 951 181 9874</p>
+
+          <h3>Formulario</h3>
+          <form id="formulario" class="formulario">
+            <label>Nombre:
+              <input type="text" name="nombre" required>
+            </label>
+            <label>Mensaje:
+              <textarea name="mensaje" rows="4" required></textarea>
+            </label>
+            <button type="submit" class="btn">Enviar</button>
+            <p id="respuesta" class="respuesta"></p>
+          </form>
+        </div>
+
+        <!-- Mapa -->
+        <div>
+          <h3>Ubicación</h3>
+          <iframe
+            src="https://www.google.com/maps?q=Casa+de+Medicina+Tradicional+Manos+que+Curan+Capulalpam+de+Mendez+Oaxaca&output=embed"
+            width="100%" height="350" style="border:0; border-radius:12px;"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© 2025 Manos que Curan · Capulálpam de Méndez, Oaxaca</p>
+      <p>Hecho con respeto por nuestras raíces</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/529511819874" class="whatsapp" target="_blank">💬</a>
+  <script src="js/script.js"></script>
+</body>
+</html>

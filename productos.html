@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos | Manos que Curan</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="contenedor barra">
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Logo Manos que Curan"></a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <nav class="menu" id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="conocenos.html">Conócenos</a>
+        <a href="productos.html" class="activo">Productos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="comunidad.html">Nuestra Comunidad</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h1 class="titulo-pagina">Nuestros Productos</h1>
+      <p class="centrado">
+        Elaborados de forma artesanal con plantas medicinales de Capulálpam
+        de Méndez. Cada producto conserva el saber de nuestras abuelas y el
+        cuidado por la naturaleza.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion fondo-beige" style="padding-top: 30px; padding-bottom: 30px;">
+    <div class="contenedor">
+      <div class="filtros" id="filtros">
+        <button class="filtro activo" data-categoria="todos">Todos</button>
+        <button class="filtro" data-categoria="aceites">Aceites</button>
+        <button class="filtro" data-categoria="pomadas">Pomadas</button>
+        <button class="filtro" data-categoria="tes">Compuestos medicinales</button>
+        <button class="filtro" data-categoria="tinturas">Sales relajantes</button>
+        <button class="filtro" data-categoria="jabones">Jabones</button>
+        <button class="filtro" data-categoria="gomitas">Gomitas</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <div class="productos" id="productos">
+
+        <!-- ACEITES -->
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/coco.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de coco</h3>
+            <p class="categoria">Aceites</p>
+            <p>Hidrata piel y cabello reseco, suaviza labios partidos y sirve como base para masajes.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/lav.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de lavanda</h3>
+            <p class="categoria">Aceites</p>
+            <p>Relajante natural para masajes y aromaterapia. Alivia el dolor de cabeza, el dolor muscular y el insomnio. Aplicar en el área afectada.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/sand.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de sándalo</h3>
+            <p class="categoria">Aceites</p>
+            <p>Ideal para meditar y relajarse. Suaviza la piel seca y deja un aroma amaderado que dura mucho.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/rom.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de Romero</h3>
+            <p class="categoria">Aceites</p>
+            <p>Activa y refresca. Se usa en masajes en el cuero cabelludo, para la caída del cabello y para el cansancio muscular.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/lima.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de lima</h3>
+            <p class="categoria">Aceites</p>
+            <p>Refrescante y energizante. Limpia el ambiente, quita olores y ayuda a sentirse más despierto.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/rosas.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de rosas</h3>
+            <p class="categoria">Aceites</p>
+            <p>Cuida la piel seca y sensible. Hidrata, suaviza y deja la piel con aroma floral suave.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/ruda.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de ruda</h3>
+            <p class="categoria">Aceites</p>
+            <p>Tradicional para masajes. Se usa para el dolor, sensación de aire y malestar por enfriamiento. Uso externo y diluido.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="aceites">
+          <div class="producto-img"><img src="img/prod/sav.png"></div>
+          <div class="producto-info">
+            <h3>Aceite de sábila</h3>
+            <p class="categoria">Aceites</p>
+            <p>Calma y refresca la piel irritada o asoleada. Hidrata sin dejar sensación grasosa.</p>
+          </div>
+        </div>
+
+
+        <!-- POMADAS -->
+        <div class="producto" data-categoria="pomadas">
+          <div class="producto-img"><img src="img/prod/rome.png"></div>
+          <div class="producto-info">
+            <h3>Pomada de romero</h3>
+            <p class="categoria">Pomadas</p>
+            <p>Alivia dolores musculares, golpes, congestión nasal y resfriado, es un repelente natural. Uso externo y solo por la noche.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="pomadas">
+          <div class="producto-img"><img src="img/prod/alba.png"></div>
+          <div class="producto-info">
+            <h3>Pomada de albahaca</h3>
+            <p class="categoria">Pomadas</p>
+            <p>Calma el dolor de cabeza y destapa la nariz. Se usa en masaje suave en frente, sienes y pecho.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="pomadas">
+          <div class="producto-img"><img src="img/prod/vapo.png"></div>
+          <div class="producto-info">
+            <h3>Pomada de vaporub</h3>
+            <p class="categoria">Pomadas</p>
+            <p>Descongestiona y da sensación de frescura. Alivia golpes, moretones e inflamación leve. Uso externo.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="pomadas">
+          <div class="producto-img"><img src="img/prod/sant.png"></div>
+          <div class="producto-info">
+            <h3>Pomada de santa maria</h3>
+            <p class="categoria">Pomadas</p>
+            <p>Relaja y alivia el dolor de cabeza y la congestión. Ideal para masaje en sienes y pecho por la noche.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="pomadas">
+          <div class="producto-img"><img src="img/prod/musc.png"></div>
+          <div class="producto-info">
+            <h3>Pomada para dolores musculares</h3>
+            <p class="categoria">Pomadas</p>
+            <p>Quita lo adolorido del cuerpo. Se usa para golpes, moretones, torceduras leves e inflamación muscular.</p>
+          </div>
+        </div>
+
+
+        <!-- COMPUESTOS -->
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/euc.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de eucalipto</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Abre las vías respiratorias. Se usa en té o vaporizaciones para la tos, gripa y congestión.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/rosa.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de rosa de castilla</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Suaviza el estómago. Se usa en té para la digestión, cólicos leves y para sentirse más ligero.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/manz.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de mazanilla</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Relajante digestivo, ideal por las noches. Calma el estómago, los nervios y ayuda a dormir.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/hierba.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de hierbabuena</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Refresca y alivia lo pesado del estómago. Se usa en té para gases, náuseas leves y mala digestión.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/mui.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de muicle</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Tradicional para limpiar la sangre y dar energía. Se usa en té para la debilidad, anemia leve y malestar general.</p>
+          </div>
+        </div>
+
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/romero.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de romero</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Activa la digestión y quita lo pesado del estómago. Se toma en té para sentirse más ligero y despierto.</p>
+           </div>
+        </div>
+
+        <div class="producto" data-categoria="tes">
+          <div class="producto-img"><img src="img/prod/limon.png"></div>
+          <div class="producto-info">
+            <h3>Compuesto medicinal de té de limón</h3>
+            <p class="categoria">Compuestos</p>
+            <p>Relajante digestivo, ideal por las noches. Calma los nervios y ayuda a conciliar el sueño.</p>
+           </div>
+        </div>
+
+
+        <!-- SALES RELAJANTES -->
+        <div class="producto" data-categoria="tinturas">
+          <div class="producto-img"><img src="img/prod/sandia.png"></div>
+          <div class="producto-info">
+            <h3>Sales relajantes de sandia</h3>
+            <p class="categoria">Sales relajantes</p>
+            <p>Suavizan la piel y relajan el cuerpo. Se usan en baño de tina para descansar y calmar los nervios.</p>
+           </div>
+        </div>
+
+        <div class="producto" data-categoria="tinturas">
+          <div class="producto-img"><img src="img/prod/lavanda.png"></div>
+          <div class="producto-info">
+            <h3>Sales relajantes de lavanda</h3>
+            <p class="categoria">Sales relajantes</p>
+            <p>Relajan y ayudan a dormir. Se usan en baño de tina para quitar el estrés y la tensión del día.</p>
+           </div>
+        </div>
+
+        <!-- JABONES -->
+        <div class="producto" data-categoria="jabones">
+          <div class="producto-img"><img src="img/prod/ave.png"></div>
+          <div class="producto-info">
+            <h3>Jabón de avena</h3>
+            <p class="categoria">Jabones</p>
+            <p>Limpia sin resecar. Ideal para piel sensible, deja la piel suave y calmada.</p>
+           </div>
+        </div>
+
+        <div class="producto" data-categoria="jabones">
+          <div class="producto-img"><img src="img/prod/ros.png"></div>
+          <div class="producto-info">
+            <h3>Jabón de rosas</h3>
+            <p class="categoria">Jabones</p>
+            <p>Hidrata y perfuma la piel. Deja la piel suave, con aroma floral y sensación de frescura.</p>
+           </div>
+        </div>
+
+        <div class="producto" data-categoria="jabones">
+          <div class="producto-img"><img src="img/prod/cafe.png"></div>
+          <div class="producto-info">
+            <h3>Jabón de café</h3>
+            <p class="categoria">Jabones</p>
+            <p>Exfolia y despierta la piel. Ayuda a quitar células muertas y deja la piel lisa y con aroma rico.</p>
+           </div>
+        </div>
+
+        <!-- GOMITAS -->
+        <div class="producto" data-categoria="gomitas">
+          <div class="producto-img"><img src="img/prod/miel.png"></div>
+          <div class="producto-info">
+            <h3>Gomitas de miel</h3>
+            <p class="categoria">Gomitas</p>
+            <p>Suavizan la garganta. Se usan para la tos leve, resequedad y para endulzar el día.</p>
+           </div>
+        </div>
+
+        <div class="producto" data-categoria="gomitas">
+          <div class="producto-img"><img src="img/prod/eucalipto.png"></div>
+          <div class="producto-info">
+            <h3>Gomitas de eucalipto</h3>
+            <p class="categoria">Gomitas</p>
+            <p>Refrescan la garganta y destapan la nariz. Ideales para la tos, gripa y congestión leve.</p>
+           </div>
+        </div>
+
+      </div>
+
+ 
+  </section>
+
+  <section class="seccion fondo-beige">
+    <div class="contenedor centrado">
+      <h2>¿Necesitas algo especial?</h2>
+      <p>
+        Elaboramos productos por encargo. Escríbenos por WhatsApp y con gusto
+        te ayudamos a preparar lo que necesitas.
+      </p>
+      <a href="https://wa.me/529511819874?text=Hola,%20quiero%20un%20producto%20especial"
+         target="_blank" class="btn" style="margin-top:15px;">Contáctanos</a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>© 2025 Manos que Curan · Capulálpam de Méndez, Oaxaca</p>
+      <p>Hecho con respeto por nuestras raíces</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/529511819874" class="whatsapp" target="_blank">💬</a>
+
+  <script src="js/script.js"></script>
+  <script src="js/productos.js"></script>
+</body>
+</html>
