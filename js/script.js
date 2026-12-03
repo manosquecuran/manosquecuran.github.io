@@ -149,28 +149,31 @@ inputDia.addEventListener('change', generarHorarios);
 cerrarModal.addEventListener("click", () => modal.classList.remove("mostrar"));
 window.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("mostrar"); });
 
-// 5. Botón de Pago y Guardado (CON VALIDACIONES ESTRICTAS)
+
+// 5. Botón de Pago y Guardado (OPTIMIZADO PARA CELULARES)
 btnPagar.addEventListener("click", () => {
-  const nombre = document.getElementById("nombreReserva").value.trim();
-  const telefono = document.getElementById("telefonoReserva").value.trim();
+  
+  // TRUCO PARA CELULARES: .replace(/\s/g, '') quita todos los espacios en blanco
+  const nombre = document.getElementById("nombreReserva").value.trim().replace(/\s+/g, ' ');
+  const telefono = document.getElementById("telefonoReserva").value.trim().replace(/\s/g, ''); 
   const dia = inputDia.value;
 
-  // --- 1. VALIDACIÓN DEL NOMBRE (Debe tener Nombre y Apellido) ---
+  // --- 1. VALIDACIÓN DEL NOMBRE ---
   const palabrasNombre = nombre.split(" ");
   if (nombre === "" || palabrasNombre.length < 2) {
     mensajeError.style.display = "block";
     mensajeError.innerText = "Por favor ingresa tu nombre completo (Nombre y Apellido).";
     mensajeError.style.color = "red";
-    return; // ¡ESTA LÍNEA ES LA MAGIA! Detiene la ejecución y NO va a Mercado Pago
+    return; 
   }
 
-  // --- 2. VALIDACIÓN DEL TELÉFONO (Debe tener exactamente 10 números) ---
+  // --- 2. VALIDACIÓN DEL TELÉFONO ---
   const soloNumeros = /^[0-9]{10}$/;
   if (!soloNumeros.test(telefono)) {
     mensajeError.style.display = "block";
     mensajeError.innerText = "El teléfono debe tener exactamente 10 números (sin espacios ni guiones).";
     mensajeError.style.color = "red";
-    return; // Detiene la ejecución
+    return; 
   }
 
   // --- 3. VALIDACIÓN DE LA HORA ---
@@ -178,10 +181,9 @@ btnPagar.addEventListener("click", () => {
     mensajeError.style.display = "block";
     mensajeError.innerText = "Por favor selecciona un horario disponible.";
     mensajeError.style.color = "red";
-    return; // Detiene la ejecución
+    return; 
   }
 
-  // Si pasa todas las validaciones, ocultamos el mensaje de error
   mensajeError.style.display = "none";
 
   const datosReserva = {
@@ -203,7 +205,6 @@ btnPagar.addEventListener("click", () => {
   })
   .then(res => {
     if (res.ok) {
-      // Si todo sale bien, limpiamos y mandamos a pagar
       document.getElementById("nombreReserva").value = "";
       document.getElementById("telefonoReserva").value = "";
       inputDia.value = hoy.toISOString().split("T")[0]; 
@@ -222,3 +223,5 @@ btnPagar.addEventListener("click", () => {
     btnPagar.disabled = false;
   });
 });
+
+ kmskx
