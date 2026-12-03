@@ -33,6 +33,7 @@
         de Méndez. Cada producto conserva el saber de nuestras abuelas y el
         cuidado por la naturaleza.
       </p>
+      
     </div>
   </section>
 
@@ -330,7 +331,32 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/529511819874" class="whatsapp" target="_blank">💬</a>
+    <!-- BOTÓN FLOTANTE DEL ASISTENTE (Solo uno) -->
+  <button id="btnAsistente" class="asistente-flotante" title="¿Dudas con un producto?">🌿</button>
+
+  <!-- VENTANA DEL ASISTENTE -->
+  <div id="ventanaAsistente" class="chat-modal">
+    <!-- Encabezado -->
+    <div class="chat-header">
+      <h3>Asistente de Productos</h3>
+      <span id="cerrarAsistente" class="cerrar-chat">&times;</span>
+    </div>
+    
+    <!-- Cuerpo (mensajes) -->
+    <div class="chat-body" id="chatCuerpo">
+      <div class="mensaje-bot">
+        ¡Hola! 🌱 Soy el asistente de Manos que Curan. ¿En qué te puedo ayudar hoy?
+      </div>
+    </div>
+
+    <!-- Pie (Botones fijos en el HTML) -->
+    <div class="chat-footer" id="chatOpciones">
+      <button class="btn-opcion" onclick="elegirOpcion('dolores')">🧴 Quiero un producto para dolores</button>
+      <button class="btn-opcion" onclick="elegirOpcion('relajacion')">🌙 Quiero un producto para relajarme</button>
+      <button class="btn-opcion" onclick="elegirOpcion('piel')">🧼 Quiero un producto para la piel</button>
+      <button class="btn-opcion" onclick="elegirOpcion('duda')">💬 Tengo otra duda</button>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
   <script src="js/productos.js"></script>
