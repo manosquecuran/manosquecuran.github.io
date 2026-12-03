@@ -676,3 +676,126 @@ body {
   cursor: not-allowed;
   text-decoration: line-through;
 }
+
+/* ============================================
+   ASISTENTE VIRTUAL (CHATBOT) - CORREGIDO
+   ============================================ */
+.asistente-flotante {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  background-color: var(--tierra);
+  color: white;
+  font-size: 1.5rem;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chat-modal {
+  display: none;
+  position: fixed;
+  bottom: 160px;
+  right: 20px;
+  width: 320px;
+  height: 420px; 
+  background-color: var(--marfil);
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+  z-index: 300;
+  flex-direction: column;
+  border: 2px solid var(--verde-natural);
+}
+
+.chat-modal.mostrar-chat {
+  display: flex;
+}
+
+.chat-header {
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px 12px 0 0;
+}
+
+.chat-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.cerrar-chat {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.chat-body {
+  padding: 15px;
+  flex-grow: 1; 
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--marfil);
+}
+
+.mensaje-bot {
+  background-color: #e0e0e0;
+  padding: 10px 15px;
+  border-radius: 15px 15px 15px 0;
+  font-size: 0.9rem;
+  color: var(--texto);
+  align-self: flex-start;
+  max-width: 85%;
+}
+
+.mensaje-usuario {
+  background-color: var(--verde-natural);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 15px 15px 0 15px;
+  font-size: 0.9rem;
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.chat-footer {
+  padding: 15px;
+  background-color: #f4f4f4;
+  border-radius: 0 0 12px 12px;
+  border-top: 1px solid #ddd;
+  max-height: 180px; 
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-opcion {
+  background-color: white !important; 
+  border: 2px solid var(--verde-natural) !important; 
+  color: var(--verde-bosque) !important; 
+  padding: 10px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-align: left;
+  font-weight: bold;
+  transition: all 0.2s;
+  display: block;
+  width: 100%;
+}
+
+.btn-opcion:hover {
+  background-color: var(--verde-natural) !important;
+  color: white !important;
+}
