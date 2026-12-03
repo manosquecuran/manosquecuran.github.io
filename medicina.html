@@ -22,6 +22,7 @@
         <a href="servicios.html">Servicios</a>
         <a href="comunidad.html">Nuestra Comunidad</a>
         <a href="contacto.html">Contacto</a>
+        <a href="#" id="btnUsuario" class="usuario-menu">👤 Mi Cuenta</a>
       </nav>
     </div>
   </header>
@@ -58,6 +59,49 @@
   </footer>
 
   <a href="https://wa.me/521234567890" class="whatsapp" target="_blank">💬</a>
+
+    <!-- VENTANA DE CUENTA (LOGIN / REGISTRO) -->
+  <div id="modalCuenta" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-modal" id="cerrarCuenta">&times;</span>
+      
+      <!-- VISTA 1: LOGIN -->
+      <div id="vistaLogin">
+        <h2>Iniciar Sesión</h2>
+        <form class="form-cuenta" id="formLogin">
+          <input type="email" id="loginEmail" placeholder="Tu correo electrónico" required>
+          <input type="password" id="loginPassword" placeholder="Tu contraseña" required minlength="6">
+          <button type="submit" class="btn">Entrar</button>
+        </form>
+        <span class="enlace-cambio" id="irARegistro">¿No tienes cuenta? Regístrate aquí</span>
+      </div>
+
+      <!-- VISTA 2: REGISTRO -->
+      <div id="vistaRegistro" style="display: none;">
+        <h2>Crear Cuenta</h2>
+        <form class="form-cuenta" id="formRegistro">
+          <input type="text" id="regNombre" placeholder="Nombre completo (Ej. Ana López)" required>
+          <input type="email" id="regEmail" placeholder="Correo electrónico" required>
+          <input type="password" id="regPassword" placeholder="Contraseña (mínimo 6 caracteres)" required minlength="6">
+          <button type="submit" class="btn">Registrarme</button>
+        </form>
+        <span class="enlace-cambio" id="irALogin">Ya tengo cuenta, quiero entrar</span>
+      </div>
+
+      <!-- VISTA 3: PERFIL -->
+      <div id="vistaPerfil" style="display: none;">
+        <h2>¡Hola, <span id="nombrePerfil"></span>!</h2>
+        <div class="cuenta-info">
+          <p><strong>Correo:</strong> <span id="emailPerfil"></span></p>
+          <p><strong>Estatus:</strong> Cliente registrado 🌿</p>
+        </div>
+        <button id="btnCerrarSesion" class="btn" style="margin-top: 20px; background-color: var(--tierra);">Cerrar Sesión</button>
+      </div>
+
+      <div id="mensajeCuenta" style="color: red; margin-top: 10px; font-weight: bold; display: none;"></div>
+    </div>
+  </div>
+  
   <script src="js/script.js"></script>
 </body>
 </html>
