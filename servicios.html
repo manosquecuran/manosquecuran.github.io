@@ -179,12 +179,15 @@
       <h2>Reserva tu servicio</h2>
       <p id="servicioSeleccionado" style="font-weight: bold; color: var(--verde-natural); margin-bottom: 15px;"></p>
 
-      <label style="font-weight: bold; color: var(--verde-bosque);">Nombre completo:</label>
-      <input type="text" id="nombreReserva" class="input-reserva" placeholder="Tu nombre" required>
+            <label style="font-weight: bold; color: var(--verde-bosque);">Nombre completo:</label>
+      <input type="text" id="nombreReserva" class="input-reserva" placeholder="Ej. Ana López" required>
 
       <label style="font-weight: bold; color: var(--verde-bosque); margin-top: 10px; display: block;">Teléfono (WhatsApp):</label>
-      <input type="tel" id="telefonoReserva" class="input-reserva" placeholder="Ej. 9511234567" required>
-
+      <!-- EL TRUCO ESTÁ AQUÍ -->
+      <input type="tel" id="telefonoReserva" class="input-reserva" placeholder="Ej. 9511234567" 
+             pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required
+             title="Por favor ingresa exactamente 10 números">
+      
       <label style="font-weight: bold; color: var(--verde-bosque); margin-top: 10px; display: block;">Selecciona el día:</label>
       <input type="date" id="diaReserva" class="input-reserva" required>
 
