@@ -21,6 +21,7 @@
         <a href="servicios.html">Servicios</a>
         <a href="comunidad.html">Nuestra Comunidad</a>
         <a href="contacto.html" class="activo">Contacto</a>
+        <a href="#" id="btnUsuario" class="usuario-menu">👤 Mi Cuenta</a>
       </nav>
     </div>
   </header>
@@ -73,6 +74,87 @@
   </footer>
 
   <a href="https://wa.me/529511819874" class="whatsapp" target="_blank">💬</a>
+
+  <!-- VENTANA DE CUENTA (LOGIN / REGISTRO) -->
+  <div id="modalCuenta" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-modal" id="cerrarCuenta">&times;</span>
+      
+      <!-- VISTA 1: LOGIN -->
+      <div id="vistaLogin">
+        <h2>Iniciar Sesión</h2>
+        <form class="form-cuenta" id="formLogin">
+          <input type="email" id="loginEmail" placeholder="Tu correo electrónico" required>
+          <input type="password" id="loginPassword" placeholder="Tu contraseña" required minlength="6">
+          <button type="submit" class="btn">Entrar</button>
+        </form>
+        <span class="enlace-cambio" id="irARegistro">¿No tienes cuenta? Regístrate aquí</span>
+      </div>
+
+      <!-- VISTA 2: REGISTRO -->
+      <div id="vistaRegistro" style="display: none;">
+        <h2>Crear Cuenta</h2>
+        <form class="form-cuenta" id="formRegistro">
+          <input type="text" id="regNombre" placeholder="Nombre completo (Ej. Ana López)" required>
+          <input type="email" id="regEmail" placeholder="Correo electrónico" required>
+          <input type="password" id="regPassword" placeholder="Contraseña (mínimo 6 caracteres)" required minlength="6">
+          <button type="submit" class="btn">Registrarme</button>
+        </form>
+        <span class="enlace-cambio" id="irALogin">Ya tengo cuenta, quiero entrar</span>
+      </div>
+
+      <!-- VISTA 3: PERFIL -->
+      <div id="vistaPerfil" style="display: none;">
+        <h2>¡Hola, <span id="nombrePerfil"></span>!</h2>
+        <div class="cuenta-info">
+          <p><strong>Correo:</strong> <span id="emailPerfil"></span></p>
+          <p><strong>Estatus:</strong> Cliente registrado 🌿</p>
+        </div>
+        <button id="btnCerrarSesion" class="btn" style="margin-top: 20px; background-color: var(--tierra);">Cerrar Sesión</button>
+      </div>
+
+      <div id="mensajeCuenta" style="color: red; margin-top: 10px; font-weight: bold; display: none;"></div>
+    </div>
+  </div>
+
+  <!-- AVISO DE COOKIES -->
+  <div id="avisoCookies" class="cookies-banner">
+    <div class="cookies-contenido">
+      <p>
+        Utilizamos cookies para mejorar tu experiencia en nuestra página web. Al hacer clic en "Aceptar", 
+        aceptas nuestra <a href="#" id="abrirTerminos">Política de Cookies y Términos y Condiciones</a>.
+      </p>
+      <div class="cookies-botones">
+        <button id="btnAceptarCookies" class="btn-cookies">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTANA DE TÉRMINOS Y CONDICIONES -->
+  <div id="modalTerminos" class="modal">
+    <div class="modal-contenido" style="text-align: left;">
+      <span class="cerrar-modal" id="cerrarTerminos">&times;</span>
+      <h2 style="text-align: center; color: var(--verde-bosque);">Términos y Condiciones</h2>
+      
+      <div class="texto-legal">
+        <p><strong>1. Uso de la página web</strong><br>
+        Bienvenido a Manos que Curan. Al acceder a este sitio web, aceptas utilizar nuestros servicios y productos de acuerdo con las leyes aplicables en México.</p>
+        
+        <p><strong>2. Política de Cookies</strong><br>
+        Utilizamos cookies para recordar tu sesión (inicio de sesión) y para entender cómo interactúas con la página. No compartimos tu información con terceros.</p>
+
+        <p><strong>3. Reservas y Anticipos</strong><br>
+        Las reservas de servicios requieren un anticipo del 10%. Este pago asegura tu lugar. En caso de cancelación, por favor notificar con al menos 24 horas de anticipación para reprogramar.</p>
+
+        <p><strong>4. Productos Naturales</strong><br>
+        Nuestros productos son elaborados con plantas medicinales de la región. No sustituyen diagnósticos médicos formales. Si estás embarazada o en tratamiento, consulta a tu médico.</p>
+
+        <p><strong>5. Protección de Datos</strong><br>
+        Tus datos personales (nombre y correo) son utilizados únicamente para gestionar tu cuenta y reservas. No vendemos ni rentamos tu información.</p>
+      </div>
+    </div>
+  </div>
+  
   <script src="js/script.js"></script>
 </body>
 </html>
