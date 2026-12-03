@@ -34,7 +34,7 @@
     </div>
   </section>
 
-  <!--SERVICIOS -->
+    <!--SERVICIOS -->
   <section class="seccion-servicios">
 
     <!-- CERRADA CON REBOZO -->
@@ -50,8 +50,7 @@
             <p><strong>Cerrada con rebozo</strong></p>
             <p>Tiempo aprox. 30 min.</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesa%20la%20cerrada%20de%20reboso"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
@@ -70,8 +69,7 @@
             <p>Tiempo aprox. 30 min. (20 a 40 ventosas)</p>
             <p>Incluye: Masaje (Solo espalda) y aplicacion de ventosas, Música relajante y Té.</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesa%20el%20servicio%20de%20ventosa"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
@@ -90,8 +88,7 @@
             <p>Tiempo aprox. 45 min.</p>
             <p>Incluye: Aromaterapia, Música relajante y Té.</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesa%20el%20Masaje%20Profundo"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
@@ -110,8 +107,7 @@
             <p>Tiempo aprox. 40 min.</p>
             <p>Incluye: Aromaterapia, Música relajante y Té.</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesa%20el%20Masaje%20Relajante"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
@@ -130,8 +126,7 @@
             <p>Tiempo aprox. 40 min. dentro. Reposo: 1h minimo, Sin reposo: con opcion de terminar con chorro de agua fria</p>
             <p>Incluye: Té, Música relajante.</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesa%20el%20servicio%20de%20Temazcal"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
@@ -151,8 +146,7 @@
             <p>Tiempo aprox. 20 min.</p>
             <p>Incluye: Té.</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesan%20las%20curaciones%20de%20empacho%20y%20susto"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
@@ -171,13 +165,44 @@
             <p>Tiempo aprox. 20 a 30 min.</p>
             <p>Incluye: Té personal (De acuerdo a su malestar).</p>
           </div>
-          <a href="https://wa.me/529511819874?text=Hola,%20me%20interesa%20el%20servicio%20de%20baño%20relajante"
-             target="_blank" class="btn-servicio">Reservar por WhatsApp</a>
+          <a href="#" class="btn-servicio">Reservar</a>
         </div>
       </div>
     </div>
 
   </section>
+
+  <!-- VENTANA EMERGENTE DE RESERVAS -->
+  <div id="modalReserva" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar-modal" id="cerrarModal">&times;</span>
+      <h2>Reserva tu servicio</h2>
+      <p id="servicioSeleccionado" style="font-weight: bold; color: var(--verde-natural); margin-bottom: 15px;"></p>
+
+      <label style="font-weight: bold; color: var(--verde-bosque);">Nombre completo:</label>
+      <input type="text" id="nombreReserva" class="input-reserva" placeholder="Tu nombre" required>
+
+      <label style="font-weight: bold; color: var(--verde-bosque); margin-top: 10px; display: block;">Teléfono (WhatsApp):</label>
+      <input type="tel" id="telefonoReserva" class="input-reserva" placeholder="Ej. 9511234567" required>
+
+      <label style="font-weight: bold; color: var(--verde-bosque); margin-top: 10px; display: block;">Selecciona el día:</label>
+      <input type="date" id="diaReserva" class="input-reserva" required>
+
+      <label style="font-weight: bold; color: var(--verde-bosque); margin-top: 10px; display: block;">Hora:</label>
+      <div id="horarios" class="grid-horarios"></div>
+
+      <div id="mensajeError" style="color: red; display: none; margin-top: 10px; font-weight: bold; text-align: center;"></div>
+
+      <!-- BOTÓN DE PAGO -->
+      <button id="btnPagar" class="btn" style="width: 100%; margin-top: 15px; background-color: #009ee3;">
+        Pagar Anticipo (10%) y Reservar
+      </button>
+      
+      <p style="font-size: 0.8rem; color: #666; margin-top: 10px; text-align: center;">
+        Serás redirigido a Mercado Pago para completar tu anticipo de forma segura.
+      </p>
+    </div>
+  </div>
 
   <footer class="pie">
     <div class="contenedor">
