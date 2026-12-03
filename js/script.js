@@ -149,80 +149,36 @@ inputDia.addEventListener('change', generarHorarios);
 cerrarModal.addEventListener("click", () => modal.classList.remove("mostrar"));
 window.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("mostrar"); });
 
-// 5. Botón de Pago y Guardado
+// 5. Botón de Pago y Guardado (CON VALIDACIONES ESTRICTAS)
 btnPagar.addEventListener("click", () => {
   const nombre = document.getElementById("nombreReserva").value.trim();
   const telefono = document.getElementById("telefonoReserva").value.trim();
   const dia = inputDia.value;
 
-  if (nombre === "" || telefono === "" || !horaElegida) {
-    mensajeError.style.display = "block";
-    mensajeError.innerText = "Por favor llena tu nombre, teléfono y elige una hora.";
-    return;
-  }
-
-  const datosReserva = {
-    Nombre: nombre,
-    Telefono: telefono,
-    Servicio: servicioElegido,
-    Dia: dia,
-    Hora: horaElegida
-  };
-
-  btnPagar.innerText = "Guardando reserva...";
-  btnPagar.disabled = true;
-
-  // Guardamos en Google Sheets
-  fetch(URL_BASE_DATOS, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(datosReserva)
-  })
-  .then(res => {
-    if (res.ok) {
-      // Redirigir a Mercado Pago
-      window.location.href = LINK_PAGO;
-    } else {
-      throw new Error("Error");
-    }
-  })
-  .catch(err => {
-    mensajeError.style.display = "block";
-    mensajeError.innerText = "Hubo un error. Por favor intenta de nuevo.";
-    btnPagar.innerText = "Pagar Anticipo (10%) y Reservar";
-    btnPagar.disabled = false;
-  });
-});
-
-// 5. Botón de Pago y Guardado (CON VALIDACIONES Y LIMPIEZA)
-btnPagar.addEventListener("click", () => {
-  const nombre = document.getElementById("nombreReserva").value.trim();
-  const telefono = document.getElementById("telefonoReserva").value.trim();
-  const dia = inputDia.value;
-
-  // --- 1. VALIDACIÓN DEL NOMBRE ---
-  // Verifica que tenga al menos 2 palabras (ej. "Ana López")
+  // --- 1. VALIDACIÓN DEL NOMBRE (Debe tener Nombre y Apellido) ---
   const palabrasNombre = nombre.split(" ");
   if (nombre === "" || palabrasNombre.length < 2) {
     mensajeError.style.display = "block";
-    mensajeError.innerText = "Por favor ingresa tu nombre y apellido completos.";
-    return;
+    mensajeError.innerText = "Por favor ingresa tu nombre completo (Nombre y Apellido).";
+    mensajeError.style.color = "red";
+    return; // ¡ESTA LÍNEA ES LA MAGIA! Detiene la ejecución y NO va a Mercado Pago
   }
 
-  // --- 2. VALIDACIÓN DEL TELÉFONO ---
-  // Verifica que sean exactamente 10 dígitos numéricos (ej. 9511234567)
+  // --- 2. VALIDACIÓN DEL TELÉFONO (Debe tener exactamente 10 números) ---
   const soloNumeros = /^[0-9]{10}$/;
   if (!soloNumeros.test(telefono)) {
     mensajeError.style.display = "block";
     mensajeError.innerText = "El teléfono debe tener exactamente 10 números (sin espacios ni guiones).";
-    return;
+    mensajeError.style.color = "red";
+    return; // Detiene la ejecución
   }
 
   // --- 3. VALIDACIÓN DE LA HORA ---
   if (!horaElegida) {
     mensajeError.style.display = "block";
     mensajeError.innerText = "Por favor selecciona un horario disponible.";
-    return;
+    mensajeError.style.color = "red";
+    return; // Detiene la ejecución
   }
 
   // Si pasa todas las validaciones, ocultamos el mensaje de error
@@ -247,14 +203,12 @@ btnPagar.addEventListener("click", () => {
   })
   .then(res => {
     if (res.ok) {
-      // --- 4. LIMPIAR EL FORMULARIO ANTES DE IR A PAGAR ---
+      // Si todo sale bien, limpiamos y mandamos a pagar
       document.getElementById("nombreReserva").value = "";
       document.getElementById("telefonoReserva").value = "";
-      // Volvemos a poner la fecha de hoy
       inputDia.value = hoy.toISOString().split("T")[0]; 
-      horaElegida = null; // Reiniciamos la hora elegida
+      horaElegida = null; 
       
-      // Redirigir a Mercado Pago
       window.location.href = LINK_PAGO;
     } else {
       throw new Error("Error");
@@ -262,6 +216,7 @@ btnPagar.addEventListener("click", () => {
   })
   .catch(err => {
     mensajeError.style.display = "block";
+    mensajeError.style.color = "red";
     mensajeError.innerText = "Hubo un error. Por favor intenta de nuevo.";
     btnPagar.innerText = "Pagar Anticipo (10%) y Reservar";
     btnPagar.disabled = false;
