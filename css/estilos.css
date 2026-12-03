@@ -90,7 +90,7 @@ body {
 
 .hero {
   background: linear-gradient(rgba(31,61,43,0.75), rgba(31,61,43,0.75)),
-              url('../img/hero.jpg') center/cover no-repeat;
+              url('../img/logo.png') center/cover no-repeat;
   color: var(--marfil);
   padding: 100px 20px;
   text-align: center;
@@ -583,4 +583,96 @@ body {
   .servicio-contenido h2 {
     font-size: 1.6rem;
   }
+}
+
+/* ============================================
+   VENTANA EMERGENTE (MODAL) DE RESERVAS
+   ============================================ */
+.modal {
+  display: none; 
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(31, 61, 43, 0.85); /* Fondo verde semitransparente */
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.mostrar {
+  display: flex;
+}
+
+.modal-contenido {
+  background-color: var(--marfil);
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cerrar-modal {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 2rem;
+  color: var(--tierra);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cerrar-modal:hover {
+  color: red;
+}
+
+.input-reserva {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.grid-horarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.hora-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--verde-natural);
+  color: var(--marfil);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.hora-btn:hover {
+  background-color: var(--verde-bosque);
+}
+
+.hora-btn.seleccionado {
+  background-color: var(--tierra);
+  border: 2px solid var(--beige);
+  transform: scale(1.05);
+  font-weight: bold;
+}
+
+.hora-btn.ocupado {
+  background-color: #bdc3c7;
+  color: #7f8c8d;
+  cursor: not-allowed;
+  text-decoration: line-through;
 }
