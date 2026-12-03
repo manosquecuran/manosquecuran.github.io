@@ -425,3 +425,257 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+// ============================================
+// 8. SISTEMA DE USUARIOS CON FIREBASE (VALIDADO)
+// ============================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC3uVr6WWGkg-CM1hb790L4ussDdbs44aw",
+  authDomain: "manos-que-curan.firebaseapp.com",
+  projectId: "manos-que-curan",
+  storageBucket: "manos-que-curan.firebasestorage.app",
+  messagingSenderId: "197864708507",
+  appId: "1:197864708507:web:5dc44fa9b38707d17f693e",
+  measurementId: "G-ME6X50Y1JV"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.addEventListener("DOMContentLoaded", () => {
+  const btnUsuario = document.getElementById("btnUsuario");
+  const modalCuenta = document.getElementById("modalCuenta");
+  const cerrarCuenta = document.getElementById("cerrarCuenta");
+  const vistaLogin = document.getElementById("vistaLogin");
+  const vistaRegistro = document.getElementById("vistaRegistro");
+  const vistaPerfil = document.getElementById("vistaPerfil");
+  const mensajeCuenta = document.getElementById("mensajeCuenta");
+
+  // Función para mostrar errores de forma elegante
+  function mostrarError(texto) {
+    mensajeCuenta.style.display = "block";
+    mensajeCuenta.style.color = "red";
+    mensajeCuenta.innerText = texto;
+  }
+
+  // Función para limpiar errores
+  function limpiarError() {
+    mensajeCuenta.style.display = "none";
+    mensajeCuenta.innerText = "";
+  }
+
+  if (btnUsuario) {
+    // Abrir modal
+    btnUsuario.addEventListener("click", (e) => {
+      e.preventDefault();
+      limpiarError();
+      modalCuenta.classList.add("mostrar");
+    });
+
+    // Cerrar modal
+    cerrarCuenta.addEventListener("click", () => {
+      limpiarError();
+      modalCuenta.classList.remove("mostrar");
+    });
+
+    // Cambiar vistas
+    document.getElementById("irARegistro").addEventListener("click", () => {
+      limpiarError();
+      vistaLogin.style.display = "none";
+      vistaRegistro.style.display = "block";
+    });
+
+    document.getElementById("irALogin").addEventListener("click", () => {
+      limpiarError();
+      vistaRegistro.style.display = "none";
+      vistaLogin.style.display = "block";
+    });
+
+    // REGISTRO
+    document.getElementById("formRegistro").addEventListener("submit", (e) => {
+      e.preventDefault();
+      limpiarError();
+
+      const nombre = document.getElementById("regNombre").value.trim().replace(/\s+/g, ' ');
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const botonRegistro = e.target.querySelector("button");
+
+      // Validación 1: Nombre y Apellido
+      const palabrasNombre = nombre.split(" ");
+      if (nombre === "" || palabrasNombre.length < 2) {
+        mostrarError("Por favor ingresa tu nombre y apellido completos.");
+        return; // Detiene la ejecución
+      }
+
+      // Validación 2: Contraseña
+      if (password.length < 6) {
+        mostrarError("La contraseña debe tener al menos 6 caracteres.");
+        return; // Detiene la ejecución
+      }
+
+      // Bloqueamos el botón para que no le den doble clic
+      botonRegistro.innerText = "Registrando...";
+      botonRegistro.disabled = true;
+
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          localStorage.setItem("nombreMQC", nombre);
+          limpiarError();
+          mensajeCuenta.style.display = "block";
+          mensajeCuenta.style.color = "green";
+          mensajeCuenta.innerText = "¡Registro exitoso! Bienvenido.";
+          
+          setTimeout(() => {
+            modalCuenta.classList.remove("mostrar");
+            botonRegistro.innerText = "Registrarme";
+            botonRegistro.disabled = false;
+            limpiarError();
+          }, 1500);
+        })
+        .catch((error) => {
+          mostrarError("Error: " + traducirError(error.code));
+          botonRegistro.innerText = "Registrarme";
+          botonRegistro.disabled = false;
+        });
+    });
+
+    // LOGIN
+    document.getElementById("formLogin").addEventListener("submit", (e) => {
+      e.preventDefault();
+      limpiarError();
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const botonLogin = e.target.querySelector("button");
+
+      // Validación: Contraseña mínima
+      if (password.length < 6) {
+        mostrarError("La contraseña debe tener al menos 6 caracteres.");
+        return;
+      }
+
+      botonLogin.innerText = "Entrando...";
+      botonLogin.disabled = true;
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          limpiarError();
+          mensajeCuenta.style.display = "block";
+          mensajeCuenta.style.color = "green";
+          mensajeCuenta.innerText = "¡Bienvenido de nuevo!";
+          
+          setTimeout(() => {
+            modalCuenta.classList.remove("mostrar");
+            botonLogin.innerText = "Entrar";
+            botonLogin.disabled = false;
+            limpiarError();
+          }, 1000);
+        })
+        .catch((error) => {
+          mostrarError("Error: " + traducirError(error.code));
+          botonLogin.innerText = "Entrar";
+          botonLogin.disabled = false;
+        });
+    });
+
+    // CERRAR SESIÓN
+    document.getElementById("btnCerrarSesion").addEventListener("click", () => {
+      signOut(auth).then(() => {
+        localStorage.removeItem("nombreMQC");
+        modalCuenta.classList.remove("mostrar");
+      });
+    });
+
+    // OBSERVADOR DE SESIÓN
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const nombreGuardado = localStorage.getItem("nombreMQC") || user.email.split('@')[0];
+        
+        vistaLogin.style.display = "none";
+        vistaRegistro.style.display = "none";
+        vistaPerfil.style.display = "block";
+        
+        document.getElementById("nombrePerfil").innerText = nombreGuardado;
+        document.getElementById("emailPerfil").innerText = user.email;
+        
+        btnUsuario.innerHTML = `👤 ${nombreGuardado.split(' ')[0]}`;
+        btnUsuario.classList.add("sesion-iniciada");
+      } else {
+        vistaLogin.style.display = "block";
+        vistaRegistro.style.display = "none";
+        vistaPerfil.style.display = "none";
+        btnUsuario.innerHTML = "👤 Mi Cuenta";
+        btnUsuario.classList.remove("sesion-iniciada");
+      }
+    });
+  }
+
+  // Traducir errores de Firebase
+  function traducirError(codigo) {
+    switch(codigo) {
+      case 'auth/email-already-in-use': return 'Este correo ya está registrado.';
+      case 'auth/invalid-email': return 'El correo no es válido.';
+      case 'auth/weak-password': return 'La contraseña es muy débil (mínimo 6 caracteres).';
+      case 'auth/user-not-found': return 'No existe una cuenta con este correo.';
+      case 'auth/wrong-password': return 'Contraseña incorrecta.';
+      case 'auth/invalid-credential': return 'Correo o contraseña incorrectos.';
+      default: return 'Ocurrió un error. Intenta de nuevo.';
+    }
+  }
+});
+
+// ============================================
+// 9. AVISO DE COOKIES Y TÉRMINOS
+// ============================================
+document.addEventListener("DOMContentLoaded", () => {
+  const avisoCookies = document.getElementById("avisoCookies");
+  const btnAceptarCookies = document.getElementById("btnAceptarCookies");
+  const abrirTerminos = document.getElementById("abrirTerminos");
+  const modalTerminos = document.getElementById("modalTerminos");
+  const cerrarTerminos = document.getElementById("cerrarTerminos");
+
+  if (avisoCookies && btnAceptarCookies) {
+    // 1. Verificamos si el usuario ya aceptó las cookies antes
+    const cookiesAceptadas = localStorage.getItem("cookiesAceptadasMQC");
+
+    if (!cookiesAceptadas) {
+      // Si no ha aceptado, mostramos el banner después de 1.5 segundos
+      setTimeout(() => {
+        avisoCookies.classList.add("mostrar-cookies");
+      }, 1500);
+    }
+
+    // 2. Cuando da clic en "Aceptar"
+    btnAceptarCookies.addEventListener("click", () => {
+      localStorage.setItem("cookiesAceptadasMQC", "true");
+      avisoCookies.classList.remove("mostrar-cookies");
+    });
+
+    // 3. Abrir los términos y condiciones
+    if (abrirTerminos) {
+      abrirTerminos.addEventListener("click", (e) => {
+        e.preventDefault();
+        modalTerminos.classList.add("mostrar");
+      });
+    }
+
+    // 4. Cerrar los términos
+    if (cerrarTerminos) {
+      cerrarTerminos.addEventListener("click", () => {
+        modalTerminos.classList.remove("mostrar");
+      });
+    }
+
+    // Cerrar si hacen clic fuera del recuadro
+    window.addEventListener("click", (e) => {
+      if (e.target === modalTerminos) {
+        modalTerminos.classList.remove("mostrar");
+      }
+    });
+  }
+});
+
